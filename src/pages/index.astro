@@ -1,11 +1,37 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/layout/Navbar";
+import Footer from "../components/layout/Footer";
+import Hero from "../components/home/Hero";
+import TurmasSection from "../components/turmas/TurmasSection.astro";
+import GallerySection from "../components/galeria/GallerySection.astro";
+import ContatoSection from "../components/contato/ContatoSection.astro";
+import Section from "../components/layout/Section";
+import WhatsAppFab from "../components/common/WhatsAppFab";
+import { buildHead } from "../lib/seo";
+import { Image } from 'astro:assets';
+import homeSpace from '../assets/home_space.jpg';
+import SobreSection from "../components/sobre/SobreSection.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const head = buildHead({
+  title: 'Família Cata-vento — Berçário e Educação Infantil em Campinas',
+  description: 'Acolhimento, segurança e brincadeiras que educam. Berçário e Educação Infantil em Campinas.',
+  path: '/',
+});
 ---
+<BaseLayout {...head}>
+  <Navbar client:load />
+  <Hero client:idle />
+  <SobreSection />
 
-<Layout>
-	<Welcome />
-</Layout>
+  <TurmasSection />
+
+  <GallerySection />
+
+  <Section id="contato">
+    <ContatoSection />
+  </Section>
+
+  <Footer />
+  <WhatsAppFab client:load />
+</BaseLayout>
