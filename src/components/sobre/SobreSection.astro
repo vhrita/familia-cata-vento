@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import homeSpace from '../../assets/home_space.jpg';
+import StatsChips from './StatsChips';
+import HighlightsGrid from './HighlightsGrid';
+---
+<section id="sobre" class="py-16 md:py-24">
+  <div class="container-max grid md:grid-cols-2 gap-8 items-start">
+    <div>
+      <h2 class="text-2xl md:text-3xl font-semibold mb-3">Sobre nós e proposta pedagógica</h2>
+      <div class="space-y-3 text-[0.95rem] leading-relaxed text-ink/90">
+        <p>A escola de Educação Infantil Família Cata-vento está no bairro Parque Universitário de Viracopos há mais de 30 anos!</p>
+        <p>Nosso trabalho está baseado no sociointeracionismo, teoria da aprendizagem que tem como foco a interação entre as crianças. A BNCC para a Educação Infantil traz como primeiro direito de aprendizagem: “Conviver com outras crianças e adultos, em pequenos e grandes grupos, utilizando diferentes linguagens, ampliando o conhecimento de si e do outro, o respeito em relação à cultura e às diferenças entre as pessoas”.</p>
+        <p>Partimos desse pressuposto para entender que a aprendizagem é resultado da interação social. A criança, a partir de seus conhecimentos culturais prévios, compartilha informações e atribui significado aos novos conhecimentos.</p>
+      </div>
+      <div class="mt-6">
+        <StatsChips />
+      </div>
+    </div>
+    <div class="card p-0 overflow-hidden">
+      <Image src={homeSpace} alt="Espaço escolar" widths={[480,768,1200]} sizes="(max-width: 768px) 100vw, 50vw" class="w-full h-full object-cover aspect-[4/3]" />
+    </div>
+  </div>
+
+  <div class="container-max mt-10 grid md:grid-cols-5 gap-6 items-stretch">
+    <div class="md:col-span-3 card p-6 flex flex-col justify-center bg-white">
+      <p class="text-sm uppercase tracking-wide text-muted font-semibold">BNCC — Educação Infantil</p>
+      <blockquote class="mt-2 text-[0.98rem] leading-relaxed">“Conviver com outras crianças e adultos, em pequenos e grandes grupos, utilizando diferentes linguagens, ampliando o conhecimento de si e do outro, o respeito em relação à cultura e às diferenças entre as pessoas”.</blockquote>
+    </div>
+    <div class="md:col-span-2">
+      <HighlightsGrid />
+    </div>
+  </div>
+
+  <div class="container-max mt-10">
+    <p class="text-[0.95rem] leading-relaxed text-ink/90">Na metodologia sociointeracionista, a vivência em sociedade é essencial para a transformação da criança. O conhecimento é construído progressivamente. O professor atua ativamente como mediador e estimulador da aprendizagem — incentivar a curiosidade e a vontade de aprender são nossos principais desafios. Aqui a criança aprende identificando‑se, imitando, brincando, fazendo analogias, opondo‑se, codificando e decodificando símbolos e seus significados, sempre em um ambiente social que preza a construção do conhecimento e valoriza o seu próprio saber.</p>
+  </div>
+</section>
+
