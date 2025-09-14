@@ -4,7 +4,7 @@ import { MessageCircle } from 'lucide-react';
 export default function WhatsAppFab() {
   return (
     <a
-      href="https://wa.me/5519999999999"
+      href="https://wa.me/5519983290921"
       target="_blank"
       rel="noreferrer"
       aria-label="Conversar no WhatsApp"
@@ -14,4 +14,3 @@ export default function WhatsAppFab() {
     </a>
   );
 }
-
