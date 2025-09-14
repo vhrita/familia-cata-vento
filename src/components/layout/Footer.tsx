@@ -17,8 +17,9 @@ export default function Footer() {
         <div>
           <p className="font-semibold mb-2">Contato</p>
           <ul className="text-sm space-y-1 text-muted">
-            <li>Parque Universitário de Viracopos — Campinas/SP</li>
-            <li>Tel/WhatsApp: <a className="text-brand-blue underline" href="https://wa.me/5519999999999" target="_blank" rel="noreferrer">(19) 9 9999‑9999</a></li>
+            <li>R. Anhanga, 314 - Parque Dom Pedro II, Campinas - SP, 13056-448</li>
+            <li>Telefone: <a href="tel:+551933057146" className="underline">(19) 3305-7146</a></li>
+            <li>WhatsApp: <a className="text-brand-blue underline" href="https://wa.me/5519983290921" target="_blank" rel="noreferrer">+55 19 98329-0921</a></li>
             <li>Email: <a href="mailto:contato@familia-catavento.com.br" className="underline">contato@familia-catavento.com.br</a></li>
           </ul>
         </div>
