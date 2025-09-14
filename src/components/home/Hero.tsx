@@ -33,7 +33,7 @@ export default function Hero() {
           <h1 className="text-4xl md:text-5xl font-bold leading-tight">Acolhimento, segurança e brincadeiras que educam</h1>
           <p className="mt-4 text-lg text-white/90">Berçário e Educação Infantil em Campinas com proposta pedagógica atual e muito afeto.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="https://wa.me/5519999999999" target="_blank" rel="noreferrer" className="btn btn-cta">Falar no WhatsApp</a>
+            <a href="https://wa.me/5519983290921" target="_blank" rel="noreferrer" className="btn btn-cta">Falar no WhatsApp</a>
             <a href="#sobre" className="btn btn-primary">Conheça nossa proposta</a>
           </div>
         </motion.div>

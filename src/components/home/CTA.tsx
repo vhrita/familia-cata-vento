@@ -9,7 +9,7 @@ export default function CTA() {
           <p className="text-muted">Conheça nossos espaços e converse com nossa equipe pedagógica.</p>
         </div>
         <div className="flex gap-3">
-          <a href="https://wa.me/5519999999999" target="_blank" rel="noreferrer" className="btn btn-cta">Falar no WhatsApp</a>
+          <a href="https://wa.me/5519983290921" target="_blank" rel="noreferrer" className="btn btn-cta">Falar no WhatsApp</a>
           <a href="/#contato" className="btn btn-primary">Formulário de contato</a>
         </div>
       </div>
