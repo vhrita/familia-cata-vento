@@ -1,5 +1,10 @@
 ---
 import TurmasTabs from './TurmasTabs';
+import { getB2Auth, listB2Files } from '../../server/b2-server';
+
+const auth = await getB2Auth();
+const files = await listB2Files(auth);
+const images = files.slice(0, 5).map((n) => `/api/b2/file?name=${encodeURIComponent(n)}`);
 ---
 <section id="turmas" class="py-16 md:py-24">
   <div class="container-max">
@@ -7,7 +12,6 @@ import TurmasTabs from './TurmasTabs';
       <h2 class="text-2xl md:text-3xl font-semibold">Nossas turmas</h2>
       <p class="text-sm text-muted">Uma jornada que evolui com a criança</p>
     </div>
-    <TurmasTabs client:load />
+    <TurmasTabs images={images} client:load />
   </div>
 </section>
-

@@ -1,10 +1,7 @@
 import React from 'react';
 import * as Tabs from '@radix-ui/react-tabs';
-const bercarioImg = new URL('../../assets/turmas_bercario.jpg', import.meta.url).href;
-const maternalImg = new URL('../../assets/turmas_maternal.jpg', import.meta.url).href;
-const infantil1Img = new URL('../../assets/turmas_infantil1.jpg', import.meta.url).href;
-const infantil2Img = new URL('../../assets/turmas_infantil2.jpg', import.meta.url).href;
-const infantil3Img = new URL('../../assets/turmas_infantil3.jpg', import.meta.url).href;
+
+type Props = { images?: string[] };
 
 type Group = {
   id: string;
@@ -24,82 +21,86 @@ const colorMap: Record<Group['color'], string> = {
   red: 'bg-brand-red',
 };
 
-const groups: Group[] = [
-  {
-    id: 'bercario',
-    title: 'Berçário I e II',
-    faixa: '4 a 24 meses',
-    color: 'green',
-    intro:
-      'Fase de cuidados intensivos e estímulos regulares para o desenvolvimento sensorial, motor, afetivo e cognitivo.',
-    bullets: [
-      'Ambiente lúdico que promove capacidades sensoriais, psicomotoras, cognitivas, sociais e afetivas.',
-      'Desenvolvimento etapa por etapa, respeitando a maturidade e o movimento.',
-      'Trabalho de capacidades expressivas.',
-      'Conhecer gradualmente o próprio corpo, limites e sensações.',
-    ],
-    image: bercarioImg,
-  },
-  {
-    id: 'mini-maternal',
-    title: 'Mini‑maternal e Maternal',
-    faixa: '2 a 4 anos',
-    color: 'blue',
-    intro:
-      'Cuidar e educar de forma indissociável: linguagem oral, exploração e socialização com atividades lúdicas e orientadas.',
-    bullets: [
-      'Desenvolvimento físico, social e psicológico; estímulo à linguagem oral (histórias, dramatizações, brincadeiras).',
-      'Cuidado permanente: higiene, alimentação e rotinas afetivas.',
-      'Cidadania, respeito, cooperação e cuidado com a natureza no cotidiano.',
-      'Raciocínio lógico‑matemático com material concreto e atividades significativas.',
-    ],
-    image: maternalImg,
-  },
-  {
-    id: 'infantil1',
-    title: 'Infantil I',
-    faixa: '4 a 5 anos',
-    color: 'yellow',
-    intro:
-      'Linguagem oral e relações sociais mais maduras. Foco em esquema corporal, espaço, tempo, ritmo e coordenação.',
-    bullets: [
-      'Desenvolvimento da linguagem como comunicação.',
-      'Raciocínio lógico‑matemático com experiências concretas.',
-      'Cidadania, respeito e cooperação presentes nas propostas.',
-    ],
-    image: infantil1Img,
-  },
-  {
-    id: 'infantil2',
-    title: 'Infantil II',
-    faixa: '5 a 6 anos',
-    color: 'orange',
-    intro:
-      'Desenvolvimento integral: aspectos biológicos, motores, cognitivos e afetivos. Ênfase em prontidão para a escrita.',
-    bullets: [
-      'Coordenação motora e preparo para a escrita (período preparatório).',
-      'Ampliação da linguagem e pensamento; atenção à pronúncia de fonemas.',
-      'Cidadania, respeito, cooperação e cuidado com a natureza.',
-    ],
-    image: infantil2Img,
-  },
-  {
-    id: 'infantil3',
-    title: 'Infantil III',
-    faixa: '6 anos',
-    color: 'red',
-    intro:
-      'Pré‑alfabetização: contato com letras e fonemas; coordenação motora como base da escrita e autonomia em alta.',
-    bullets: [
-      'Raciocínio lógico‑matemático e domínio de quantidades numéricas.',
-      'Atividades desafiadoras com regras e limites, cooperação e iniciativa.',
-      'Cidadania e respeito como valores vividos diariamente.',
-    ],
-    image: infantil3Img,
-  },
-];
+function buildGroups(images: string[] = []): Group[] {
+  const [bercarioImg = '', maternalImg = '', infantil1Img = '', infantil2Img = '', infantil3Img = ''] = images;
+  return [
+    {
+      id: 'bercario',
+      title: 'Berçário I e II',
+      faixa: '4 a 24 meses',
+      color: 'green',
+      intro:
+        'Fase de cuidados intensivos e estímulos regulares para o desenvolvimento sensorial, motor, afetivo e cognitivo.',
+      bullets: [
+        'Ambiente lúdico que promove capacidades sensoriais, psicomotoras, cognitivas, sociais e afetivas.',
+        'Desenvolvimento etapa por etapa, respeitando a maturidade e o movimento.',
+        'Trabalho de capacidades expressivas.',
+        'Conhecer gradualmente o próprio corpo, limites e sensações.',
+      ],
+      image: bercarioImg,
+    },
+    {
+      id: 'mini-maternal',
+      title: 'Mini‑maternal e Maternal',
+      faixa: '2 a 4 anos',
+      color: 'blue',
+      intro:
+        'Cuidar e educar de forma indissociável: linguagem oral, exploração e socialização com atividades lúdicas e orientadas.',
+      bullets: [
+        'Desenvolvimento físico, social e psicológico; estímulo à linguagem oral (histórias, dramatizações, brincadeiras).',
+        'Cuidado permanente: higiene, alimentação e rotinas afetivas.',
+        'Cidadania, respeito, cooperação e cuidado com a natureza no cotidiano.',
+        'Raciocínio lógico‑matemático com material concreto e atividades significativas.',
+      ],
+      image: maternalImg,
+    },
+    {
+      id: 'infantil1',
+      title: 'Infantil I',
+      faixa: '4 a 5 anos',
+      color: 'yellow',
+      intro:
+        'Linguagem oral e relações sociais mais maduras. Foco em esquema corporal, espaço, tempo, ritmo e coordenação.',
+      bullets: [
+        'Desenvolvimento da linguagem como comunicação.',
+        'Raciocínio lógico‑matemático com experiências concretas.',
+        'Cidadania, respeito e cooperação presentes nas propostas.',
+      ],
+      image: infantil1Img,
+    },
+    {
+      id: 'infantil2',
+      title: 'Infantil II',
+      faixa: '5 a 6 anos',
+      color: 'orange',
+      intro:
+        'Desenvolvimento integral: aspectos biológicos, motores, cognitivos e afetivos. Ênfase em prontidão para a escrita.',
+      bullets: [
+        'Coordenação motora e preparo para a escrita (período preparatório).',
+        'Ampliação da linguagem e pensamento; atenção à pronúncia de fonemas.',
+        'Cidadania, respeito, cooperação e cuidado com a natureza.',
+      ],
+      image: infantil2Img,
+    },
+    {
+      id: 'infantil3',
+      title: 'Infantil III',
+      faixa: '6 anos',
+      color: 'red',
+      intro:
+        'Pré‑alfabetização: contato com letras e fonemas; coordenação motora como base da escrita e autonomia em alta.',
+      bullets: [
+        'Raciocínio lógico‑matemático e domínio de quantidades numéricas.',
+        'Atividades desafiadoras com regras e limites, cooperação e iniciativa.',
+        'Cidadania e respeito como valores vividos diariamente.',
+      ],
+      image: infantil3Img,
+    },
+  ];
+}
 
-export default function TurmasTabs() {
+export default function TurmasTabs({ images }: Props) {
+  const groups = React.useMemo(() => buildGroups(images), [images?.join('|')]);
   const [value, setValue] = React.useState(groups[0].id);
   return (
     <Tabs.Root value={value} onValueChange={setValue} className="block">
@@ -148,7 +149,7 @@ export default function TurmasTabs() {
                 )}
               </div>
               <figure className="overflow-hidden rounded-lg elevate">
-                <img src={g.image} alt={`Foto ilustrativa da turma ${g.title}`} className="w-full h-full object-cover aspect-[16/10]" />
+                <img src={g.image} alt={`Foto ilustrativa da turma ${g.title}`} loading="lazy" decoding="async" className="w-full h-full object-cover aspect-[16/10]" />
               </figure>
             </div>
           </div>
