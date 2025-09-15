@@ -17,6 +17,7 @@ export default function Hero() {
           muted
           loop
           playsInline
+          preload="auto"
         />
         <div className="hero-overlay opacity-80" />
       </div>
