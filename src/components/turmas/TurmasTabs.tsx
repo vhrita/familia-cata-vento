@@ -104,23 +104,23 @@ export default function TurmasTabs({ images }: Props) {
   const [value, setValue] = React.useState(groups[0].id);
   return (
     <Tabs.Root value={value} onValueChange={setValue} className="block">
-      <div className="overflow-x-auto">
-        <Tabs.List className="flex gap-2 min-w-max pr-1">
+      <div>
+        <Tabs.List className="grid grid-cols-2 md:flex gap-2 w-full">
           {groups.map((g, idx) => (
             <Tabs.Trigger
               key={g.id}
               value={g.id}
               className={
-                'rounded-full px-4 py-2 text-sm font-medium flex items-center gap-2 border transition-colors cursor-pointer ' +
+                'rounded-full px-2 py-2 text-sm font-medium flex items-center gap-2 border transition-colors cursor-pointer w-full text-left ' +
                 (value === g.id
                   ? 'bg-white border-black/10 shadow-sm'
                   : 'bg-white/70 border-black/5 hover:bg-white')
               }
             >
               <span className={`inline-block h-2.5 w-2.5 rounded-full ${colorMap[g.color]}`} />
-              <span className="flex flex-col items-start leading-tight">
-                <span>{g.title}</span>
-                <span className="text-[11px] text-muted">{g.faixa}</span>
+              <span className="flex flex-col items-start leading-tight text-left">
+                <span className="truncate max-w-[7.5rem] md:max-w-none">{g.title}</span>
+                <span className="text-[11px] text-muted truncate max-w-[7.5rem] md:max-w-none">{g.faixa}</span>
               </span>
             </Tabs.Trigger>
           ))}
