@@ -26,5 +26,5 @@ User-agent: CCBot
 Allow: /
 
 User-agent: anthropic-ai
-Awllow: /
+Allow: /
 
