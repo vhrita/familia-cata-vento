@@ -1,9 +1,26 @@
 const B2_PUBLIC_URL = `https://f005.backblazeb2.com/file/familia-cata-vento`;
 
-export const getPublicImageUrl = (filename: string): string => {
+export const getPublicImageUrl = (filename: string, useWebP = false): string => {
   const encodedName = encodeURIComponent(filename).replace(/%20/g, '+');
-  return `${B2_PUBLIC_URL}/${encodedName}`;
+  const baseUrl = `${B2_PUBLIC_URL}/${encodedName}`;
+
+  // Add WebP conversion parameters if supported
+  if (useWebP && supportsWebP()) {
+    return `${baseUrl}?format=webp&quality=85`;
+  }
+
+  return baseUrl;
 };
+
+function supportsWebP(): boolean {
+  if (typeof window === 'undefined') return false;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 1;
+  canvas.height = 1;
+
+  return canvas.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+}
 
 export const staticImages = [
   "WhatsApp Image 2025-09-13 at 13.28.47 (1).jpeg",
@@ -45,5 +62,5 @@ export const staticImages = [
   "WhatsApp Image 2025-09-13 at 13.29.03.jpeg"
 ];
 
-export const getTurmasImages = () => staticImages.slice(0, 5).map(getPublicImageUrl);
-export const getSobreImage = () => getPublicImageUrl(staticImages[0]);
+export const getTurmasImages = () => staticImages.slice(0, 5).map(img => getPublicImageUrl(img, true));
+export const getSobreImage = () => getPublicImageUrl(staticImages[0], true);
