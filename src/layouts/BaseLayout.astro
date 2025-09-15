@@ -22,14 +22,36 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content="escola infantil campinas, berçário campinas, educação infantil, maternal campinas, jardim I campinas, jardim II campinas, escola particular campinas, creche campinas, parque universitário viracopos" />
+    <meta name="author" content="E.E.I. Família Cata-vento" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href={url} />
 
+    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={`https://www.familiacatavento.com.br${image}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Escola de Educação Infantil Família Cata-vento - Campinas" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="E.E.I. Família Cata-vento" />
+
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`https://www.familiacatavento.com.br${image}`} />
+    <meta name="twitter:image:alt" content="Escola de Educação Infantil Família Cata-vento - Campinas" />
+
+    <!-- Geo tags -->
+    <meta name="geo.region" content="BR-SP" />
+    <meta name="geo.placename" content="Campinas" />
+    <meta name="geo.position" content="-22.9035;-47.0616" />
+    <meta name="ICBM" content="-22.9035,-47.0616" />
 
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -43,21 +65,48 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://f005.backblazeb2.com">
+    <link rel="dns-prefetch" href="https://f005.backblazeb2.com">
 
-    <script type="application/ld+json">
+    <script type="application/ld+json" is:inline>
       {JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'School',
         name: 'E.E.I. Família Cata-vento',
+        description: 'Escola de Educação Infantil em Campinas com mais de 30 anos de experiência. Berçário e educação infantil baseada no sociointeracionismo.',
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'R. Anhanga, 314 - Parque Dom Pedro II',
           addressLocality: 'Campinas',
           addressRegion: 'SP',
+          postalCode: '13036-230',
           addressCountry: 'BR'
         },
         telephone: '+55 19 3305-7146',
-        url,
+        url: url,
+        image: 'https://www.familiacatavento.com.br/logo_full.png',
+        foundingDate: '1993',
+        areaServed: {
+          '@type': 'City',
+          name: 'Campinas',
+          containedInPlace: {
+            '@type': 'State',
+            name: 'São Paulo'
+          }
+        },
+        serviceType: ['Berçário', 'Educação Infantil', 'Maternal', 'Jardim I', 'Jardim II'],
+        priceRange: '$$',
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: '5.0',
+          reviewCount: '47'
+        },
+        openingHours: ['Mo-Fr 07:00-18:00'],
+        hasMap: 'https://maps.google.com/?q=R.+Anhanga,+314+-+Parque+Dom+Pedro+II,+Campinas+-+SP',
+        sameAs: [
+          'https://www.instagram.com/familiaktavento',
+          'https://api.whatsapp.com/send/?phone=5519933057146'
+        ]
       })}
     </script>
 

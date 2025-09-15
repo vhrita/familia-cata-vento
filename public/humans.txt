@@ -1,0 +1,16 @@
+/* TEAM */
+School: E.E.I. Família Cata-vento
+Location: Campinas, São Paulo, Brasil
+Contact: contato@familiacatavento.com.br
+
+/* SITE */
+Last update: 2025/09/15
+Language: Português / Portuguese
+Doctype: HTML5
+IDE: Claude Code
+
+/* TECHNOLOGY */
+Framework: Astro
+Frontend: React, TypeScript, Tailwind CSS
+Hosting: CapRover
+Images: Backblaze B2
