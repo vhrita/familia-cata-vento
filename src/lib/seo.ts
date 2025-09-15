@@ -7,13 +7,12 @@ export type PageSEO = {
 
 export const site = {
   name: 'E.E.I. Família Cata-vento',
-  url: 'https://example.com',
-  description:
-    'Berçário e Educação Infantil em Campinas com acolhimento, segurança e proposta pedagógica atual.',
+// export 'site' removido: não utilizado
 };
 
 export function buildHead(seo: PageSEO) {
-  const url = site.url.replace(/\/$/, '') + (seo.path || '/');
+  const baseUrl = 'https://www.familiacatavento.com.br';
+  const url = baseUrl.replace(/\/$/, '') + (seo.path || '/');
   return {
     title: seo.title,
     description: seo.description,
