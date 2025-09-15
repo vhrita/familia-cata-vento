@@ -11,7 +11,7 @@ import node from '@astrojs/node';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://familiacatavento.com.br',
-  output: 'server',
+  output: 'static',
   adapter: node({ mode: 'standalone' }),
   integrations: [react(), sitemap()],
   vite: {
