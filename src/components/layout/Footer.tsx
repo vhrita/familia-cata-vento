@@ -20,7 +20,7 @@ export default function Footer() {
             <li>R. Anhanga, 314 - Parque Dom Pedro II, Campinas - SP, 13056-448</li>
             <li>Telefone: <a href="tel:+551933057146" className="underline">(19) 3305-7146</a></li>
             <li>WhatsApp: <a className="text-brand-blue underline" href="https://wa.me/5519983290921" target="_blank" rel="noreferrer">+55 19 98329-0921</a></li>
-            <li>Email: <a href="mailto:contato@familia-catavento.com.br" className="underline">contato@familia-catavento.com.br</a></li>
+            <li>Email: <a href="mailto:familiacatavento@fusimar.com.br" className="underline">familiacatavento@fusimar.com.br</a></li>
           </ul>
         </div>
         <div>

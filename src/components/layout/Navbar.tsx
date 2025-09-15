@@ -58,7 +58,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <div className="fixed top-0 inset-x-0 z-40 transition-colors">
+  <div className="fixed top-0 inset-x-0 z-10 transition-colors">
       <div className={`${scrolled ? 'glass border-b border-black/5' : 'bg-transparent'} relative`}>
         <div className={`container-max flex items-center justify-between py-3 ${scrolled ? '' : 'text-white'}`}>
           <a href="/" className="flex items-center gap-3 focus-ring">
@@ -82,17 +82,19 @@ export default function Navbar() {
           <div className="md:hidden">
             <Dialog.Root open={open} onOpenChange={setOpen}>
               <Dialog.Trigger asChild>
-                <button aria-label="Abrir menu" className={`btn px-3 ${scrolled ? 'btn-outline' : 'bg-white/10 text-white border border-white/70'}`}>
+                <button aria-label="Abrir menu" className={`btn px-3 ${scrolled ? 'btn-primary' : 'bg-white/10 text-white border border-white/70'}`}>
                   <Menu size={20} />
                 </button>
               </Dialog.Trigger>
               <Dialog.Portal>
                 <Dialog.Overlay className="fixed inset-0 bg-black/30" />
-                <Dialog.Content className="fixed top-0 right-0 h-full w-[80%] max-w-xs bg-white shadow-2xl p-6 flex flex-col gap-5">
+                <Dialog.Content className="fixed top-0 right-0 h-full w-[80%] max-w-xs bg-white shadow-2xl p-6 flex flex-col gap-5 z-30">
+                  <Dialog.Title className="sr-only">Menu principal</Dialog.Title>
+                  <Dialog.Description className="sr-only">Navegação do site Família Cata-vento</Dialog.Description>
                   <div className="flex items-center justify-between">
                     <img src="/logo_standalone.png" alt="Cata-vento" className="h-8" />
                     <Dialog.Close asChild>
-                      <button aria-label="Fechar" className="btn btn-outline px-3">
+                      <button aria-label="Fechar" className="btn bg-brand-red text-white px-3">
                         <X size={20} />
                       </button>
                     </Dialog.Close>
@@ -103,9 +105,7 @@ export default function Navbar() {
                         {l.label}
                       </a>
                     ))}
-                  </div>
-                  <div className="mt-auto">
-                    <a href="/#contato" className="btn btn-cta w-full">Agendar visita</a>
+                    <a href="/#contato" className="btn btn-cta w-full mt-4">Agendar visita</a>
                   </div>
                 </Dialog.Content>
               </Dialog.Portal>
