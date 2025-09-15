@@ -29,5 +29,8 @@
     "react-dom": "^19.1.1",
     "tailwind-merge": "^3.3.1",
     "tailwindcss": "^4.1.13"
+  },
+  "devDependencies": {
+    "terser": "^5.44.0"
   }
 }
