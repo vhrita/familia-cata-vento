@@ -1,11 +1,9 @@
 ---
 import StatsChips from './StatsChips';
 import HighlightsGrid from './HighlightsGrid';
-import { getB2Auth, listB2Files } from '../../server/b2-server';
+import { getSobreImage } from '../../config/images';
 
-const auth = await getB2Auth();
-const files = await listB2Files(auth);
-const image = `/api/b2/file?name=${encodeURIComponent(files[0])}`;
+const image = getSobreImage();
 ---
 <section id="sobre" class="py-16 md:py-24">
   <div class="container-max grid md:grid-cols-2 gap-8 items-start">

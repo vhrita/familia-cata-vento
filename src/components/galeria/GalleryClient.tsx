@@ -1,15 +1,9 @@
 import React from 'react';
 import LightboxCarousel from './LightboxCarousel';
+import { staticImages, getPublicImageUrl } from '../../config/images';
 
 export default function GalleryClient() {
-  const [urls, setUrls] = React.useState<string[]>([]);
-
-  React.useEffect(() => {
-    fetch('/api/b2/gallery.json')
-      .then((r) => r.json())
-      .then((d) => setUrls(Array.isArray(d.images) ? d.images : []))
-      .catch(() => setUrls([]));
-  }, []);
+  const urls = staticImages.map(getPublicImageUrl);
 
   return (
     <div>

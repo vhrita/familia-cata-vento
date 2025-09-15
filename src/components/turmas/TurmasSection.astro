@@ -1,10 +1,8 @@
 ---
 import TurmasTabs from './TurmasTabs';
-import { getB2Auth, listB2Files } from '../../server/b2-server';
+import { getTurmasImages } from '../../config/images';
 
-const auth = await getB2Auth();
-const files = await listB2Files(auth);
-const images = files.slice(0, 5).map((n) => `/api/b2/file?name=${encodeURIComponent(n)}`);
+const images = getTurmasImages();
 ---
 <section id="turmas" class="py-16 md:py-24">
   <div class="container-max">
