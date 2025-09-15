@@ -18,9 +18,9 @@ const colorToClass: Record<Chip['color'], string> = {
 
 export default function StatsChips() {
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 w-full">
       {chips.map((c) => (
-        <div key={c.label} className="chip chip--fixed">
+        <div key={c.label} className="chip sm:chip--fixed w-full">
           <span className={`dot ${colorToClass[c.color]}`} />
           <div className="chip-content leading-tight">
             <div className="title font-semibold text-sm">{c.label}</div>

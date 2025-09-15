@@ -1,8 +1,11 @@
 ---
-import { Image } from 'astro:assets';
-import homeSpace from '../../assets/home_space.jpg';
 import StatsChips from './StatsChips';
 import HighlightsGrid from './HighlightsGrid';
+import { getB2Auth, listB2Files } from '../../server/b2-server';
+
+const auth = await getB2Auth();
+const files = await listB2Files(auth);
+const image = `/api/b2/file?name=${encodeURIComponent(files[0])}`;
 ---
 <section id="sobre" class="py-16 md:py-24">
   <div class="container-max grid md:grid-cols-2 gap-8 items-start">
@@ -18,7 +21,7 @@ import HighlightsGrid from './HighlightsGrid';
       </div>
     </div>
     <div class="card p-0 overflow-hidden">
-      <Image src={homeSpace} alt="Espaço escolar" widths={[480,768,1200]} sizes="(max-width: 768px) 100vw, 50vw" class="w-full h-full object-cover aspect-[4/3]" />
+      <img src={image} alt="Espaço escolar" loading="lazy" decoding="async" class="w-full h-full object-cover aspect-[4/3]" />
     </div>
   </div>
 
@@ -36,4 +39,3 @@ import HighlightsGrid from './HighlightsGrid';
     <p class="text-[0.95rem] leading-relaxed text-ink/90">Na metodologia sociointeracionista, a vivência em sociedade é essencial para a transformação da criança. O conhecimento é construído progressivamente. O professor atua ativamente como mediador e estimulador da aprendizagem — incentivar a curiosidade e a vontade de aprender são nossos principais desafios. Aqui a criança aprende identificando‑se, imitando, brincando, fazendo analogias, opondo‑se, codificando e decodificando símbolos e seus significados, sempre em um ambiente social que preza a construção do conhecimento e valoriza o seu próprio saber.</p>
   </div>
 </section>
-
