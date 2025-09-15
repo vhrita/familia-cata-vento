@@ -1,4 +1,3 @@
-import React from 'react';
 import LightboxCarousel from './LightboxCarousel';
 import { staticImages, getPublicImageUrl } from '../../config/images';
 
