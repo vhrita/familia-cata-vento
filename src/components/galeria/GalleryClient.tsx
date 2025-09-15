@@ -2,7 +2,7 @@ import LightboxCarousel from './LightboxCarousel';
 import { staticImages, getPublicImageUrl } from '../../config/images';
 
 export default function GalleryClient() {
-  const urls = staticImages.map(getPublicImageUrl);
+  const urls = staticImages.map(img => getPublicImageUrl(img, true));
 
   return (
     <div>
