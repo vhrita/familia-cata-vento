@@ -16,6 +16,7 @@ export default function GalleryClient() {
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
         {urls.slice(0, 6).map((src, i) => (
           <button
+            key={src || i}
             type="button"
             className="p-0 m-0 border-0 bg-transparent cursor-pointer"
             aria-label="Ampliar imagem"

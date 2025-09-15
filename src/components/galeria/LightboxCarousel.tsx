@@ -47,6 +47,8 @@ export default function LightboxCarousel({ images }: Props) {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/70 z-50" />
         <Dialog.Content className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <Dialog.Title className="sr-only">Galeria de imagens ampliada</Dialog.Title>
+          <Dialog.Description className="sr-only">Visualização de fotos da escola em modo lightbox</Dialog.Description>
           <button aria-label="Fechar" onClick={() => setOpen(false)} className="absolute top-4 right-4 btn px-3 bg-brand-red text-white hover:brightness-110">
             <X size={18} />
           </button>
