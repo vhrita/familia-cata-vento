@@ -7,7 +7,7 @@ export default function Hero() {
   const y = prefersReducedMotion ? undefined : useTransform(scrollY, [0, 300], [0, 60]);
 
   return (
-    <section className="relative min-h-screen flex items-center pt-24">
+    <section className="relative min-h-screen flex items-start md:items-center pt-32 md:pt-24">
       <div className="hero-video" aria-hidden>
         <video
           id="hero-video"
