@@ -1,9 +1,7 @@
 ---
 import StatsChips from './StatsChips';
 import HighlightsGrid from './HighlightsGrid';
-import { getSobreImage } from '../../config/images';
-
-const image = getSobreImage();
+import SobreImage from './SobreImage';
 ---
 <section id="sobre" class="py-16 md:py-24">
   <div class="container-max grid md:grid-cols-2 gap-8 items-start">
@@ -18,9 +16,7 @@ const image = getSobreImage();
         <StatsChips />
       </div>
     </div>
-    <div class="card p-0 overflow-hidden">
-      <img src={image} alt="Espaço escolar" loading="lazy" decoding="async" class="w-full h-full object-cover aspect-[4/3]" />
-    </div>
+    <SobreImage client:load />
   </div>
 
   <div class="container-max mt-10 grid md:grid-cols-5 gap-6 items-stretch">
