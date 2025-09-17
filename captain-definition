@@ -2,6 +2,8 @@
   "schemaVersion": 2,
   "dockerfileLines": [
     "FROM node:20-alpine AS build",
+    "ARG PUBLIC_GALLERY_JSON_URL",
+    "ENV PUBLIC_GALLERY_JSON_URL=$PUBLIC_GALLERY_JSON_URL",
     "WORKDIR /app",
     "COPY package*.json ./",
     "RUN npm ci",
