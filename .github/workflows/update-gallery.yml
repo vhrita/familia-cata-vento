@@ -7,9 +7,23 @@ on:
 
 jobs:
   build-from-b2:
+    environment:
+      name: B2 Backblaze
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check required secrets
+        env:
+          B2_ACCOUNT_ID: ${{ secrets.B2_ACCOUNT_ID }}
+          B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
+          B2_BUCKET: ${{ secrets.B2_BUCKET }}
+          B2_DOWNLOAD_URL: ${{ secrets.B2_DOWNLOAD_URL }}
+        run: |
+          test -n "$B2_ACCOUNT_ID" || (echo "B2_ACCOUNT_ID is missing" && exit 1)
+          test -n "$B2_APP_KEY" || (echo "B2_APP_KEY is missing" && exit 1)
+          test -n "$B2_BUCKET" || (echo "B2_BUCKET is missing" && exit 1)
+          test -n "$B2_DOWNLOAD_URL" || (echo "B2_DOWNLOAD_URL is missing" && exit 1)
 
       - name: Install b2 cli & jq
         run: |
