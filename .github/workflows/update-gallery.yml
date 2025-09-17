@@ -1,0 +1,50 @@
+name: Build gallery manifest from B2
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "0 3 * * *"   # todo dia 03:00 UTC
+
+jobs:
+  build-from-b2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install b2 cli & jq
+        run: |
+          pip install --upgrade pip
+          pip install b2
+          sudo apt-get update && sudo apt-get install -y jq
+
+      - name: Authorize B2
+        env:
+          B2_ACCOUNT_ID: ${{ secrets.B2_ACCOUNT_ID }}
+          B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
+        run: |
+          b2 authorize-account $B2_ACCOUNT_ID $B2_APP_KEY
+
+      - name: Build manifest JSON
+        env:
+          BUCKET: ${{ secrets.B2_BUCKET }}
+          DOWNLOAD: ${{ secrets.B2_DOWNLOAD_URL }}
+        run: |
+          # lista nomes (paginado automaticamente pela CLI)
+          b2 ls "$BUCKET" --json > b2files.json
+          # Constrói URLs públicas
+          jq --arg d "$DOWNLOAD" --arg b "$BUCKET" '
+            map(select(.action == "upload")) |
+            sort_by(.uploadTimestamp) |
+            map({
+              fileName: .fileName,
+              size: .size,
+              uploadTimestamp: .uploadTimestamp,
+              url: ($d + "/file/" + $b + "/" + (.fileName|@uri))
+            })
+          ' b2files.json > public/gallery.json
+
+      - name: Upload manifest to B2
+        env:
+          BUCKET: ${{ secrets.B2_BUCKET }}
+        run: |
+          b2 upload-file "$BUCKET" public/gallery.json gallery.json --noProgress
