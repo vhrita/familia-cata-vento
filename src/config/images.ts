@@ -29,6 +29,7 @@ function isValidMediaFile(fileName: string | undefined): boolean {
 }
 
 async function fetchGalleryFromSource(): Promise<GalleryImage[]> {
+  console.log('GALLERY_JSON_URL:', GALLERY_JSON_URL); // Debug temporário
   if (!GALLERY_JSON_URL) {
     console.warn('PUBLIC_GALLERY_JSON_URL environment variable is not set');
     return [];
