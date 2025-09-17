@@ -62,4 +62,4 @@ jobs:
         env:
           BUCKET: ${{ secrets.B2_BUCKET }}
         run: |
-          b2 upload-file "$BUCKET" public/gallery.json gallery.json --noProgress
+          b2 file upload "$BUCKET" public/gallery.json gallery.json --no-progress
