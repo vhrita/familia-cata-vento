@@ -22,7 +22,7 @@ jobs:
           B2_ACCOUNT_ID: ${{ secrets.B2_ACCOUNT_ID }}
           B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
         run: |
-          b2 authorize-account $B2_ACCOUNT_ID $B2_APP_KEY
+          b2 account authorize $B2_ACCOUNT_ID $B2_APP_KEY
 
       - name: Build manifest JSON
         env:
