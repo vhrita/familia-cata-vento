@@ -1,5 +1,6 @@
 import React from 'react';
 import * as Tabs from '@radix-ui/react-tabs';
+import ResponsiveImage from '../common/ResponsiveImage';
 
 type Props = { images?: string[] };
 
@@ -149,7 +150,10 @@ export default function TurmasTabs({ images }: Props) {
                 )}
               </div>
               <figure className="overflow-hidden rounded-lg elevate">
-                <img src={g.image} alt={`Foto ilustrativa da turma ${g.title}`} loading="lazy" decoding="async" className="w-full h-full object-cover aspect-[16/10]" />
+                <ResponsiveImage
+                  src={g.image}
+                  alt={`Foto ilustrativa da turma ${g.title}`}
+                />
               </figure>
             </div>
           </div>
