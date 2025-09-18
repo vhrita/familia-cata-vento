@@ -5,6 +5,9 @@ FROM node:20-alpine AS build
 ARG PUBLIC_GALLERY_JSON_URL
 ENV PUBLIC_GALLERY_JSON_URL=$PUBLIC_GALLERY_JSON_URL
 
+ARG PUBLIC_GA_ID
+ENV PUBLIC_GA_ID=$PUBLIC_GA_ID
+
 WORKDIR /app
 
 # Copy package files and install dependencies
