@@ -9,7 +9,7 @@
 
 A E.E.I. Família Cata-vento é uma escola de educação infantil dedicada ao desenvolvimento integral de crianças, oferecendo um ambiente acolhedor e pedagógico inovador em Campinas.
 
-**Localização:** [R. José de Alencar, 550 - Jardim Chapadão, Campinas - SP](https://share.google/JZaBxUw2EGDhd6Tav)
+**Localização:** [R. Anhanga, 314 - Parque Dom Pedro II, Campinas - SP](https://share.google/JZaBxUw2EGDhd6Tav)
 
 ## 🚀 Tecnologias
 
@@ -133,8 +133,9 @@ Este projeto é **open source** para fins educacionais e de referência.
 
 **E.E.I. Família Cata-vento**
 - 📧 Email: contato@familiacatavento.com.br
+- ☎️ Telefone: (19) 3305-7146
 - 📱 WhatsApp: +55 19 98329-0921
-- 📍 Endereço: R. José de Alencar, 550 - Jardim Chapadão, Campinas - SP
+- 📍 Endereço: R. Anhanga, 314 - Parque Dom Pedro II, Campinas - SP
 - 🌐 Site: [familiacatavento.com.br](https://familiacatavento.com.br)
 
 ---

@@ -13,17 +13,19 @@ export const site = {
   url: 'https://www.familiacatavento.com.br',
   logo: '/logo_full.png',
   locale: 'pt_BR',
-  telephone: '+5519983290921',
+  telephone: '+551933057146',
+  whatsapp: '+5519983290921',
   email: 'contato@familiacatavento.com.br',
   address: {
-    streetAddress: 'R. José de Alencar, 550',
+    streetAddress: 'R. Anhanga, 314 - Parque Dom Pedro II',
     addressLocality: 'Campinas',
     addressRegion: 'SP',
-    postalCode: '13070-056',
+    postalCode: '13056-448',
     addressCountry: 'BR'
   },
   social: {
-    whatsapp: 'https://wa.me/5519983290921'
+    whatsapp: 'https://wa.me/5519983290921',
+    instagram: 'https://www.instagram.com/e.e.i_familiacatavento'
   },
   keywords: [
     'escola educação infantil',
@@ -31,7 +33,7 @@ export const site = {
     'maternal campinas',
     'infantil campinas',
     'creche campinas',
-    'jardim chapadão',
+    'parque dom pedro ii',
     'educação infantil'
   ]
 };
@@ -58,7 +60,7 @@ export function buildHead(seo: PageSEO) {
       url: site.url,
       logo: `${site.url}${site.logo}`,
       image: `${site.url}${seo.image || site.logo}`,
-      telephone: site.telephone,
+      telephone: [site.telephone, site.whatsapp],
       email: site.email,
       address: {
         '@type': 'PostalAddress',
@@ -71,7 +73,7 @@ export function buildHead(seo: PageSEO) {
       },
       priceRange: '$$',
       openingHours: 'Mo-Fr 07:00-18:00',
-      sameAs: [site.social.whatsapp]
+      sameAs: [site.social.whatsapp, site.social.instagram]
     }
   };
 }

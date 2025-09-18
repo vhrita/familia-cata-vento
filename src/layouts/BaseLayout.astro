@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import GoogleAnalytics from '../components/analytics/GoogleAnalytics.astro';
 
 interface Props {
   title?: string;
@@ -7,6 +8,9 @@ interface Props {
   url?: string;
   image?: string;
 }
+
+// Google Search Console verification meta tag
+const GOOGLE_SITE_VERIFICATION = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 const {
   title = 'E.E.I. Família Cata-vento — Campinas',
@@ -29,6 +33,7 @@ const {
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="canonical" href={url} />
+    {GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />}
 
     <!-- Resource hints -->
     <link rel="prefetch" href="/hero.mp4" />
@@ -75,6 +80,9 @@ const {
     <link rel="preconnect" href="https://f005.backblazeb2.com">
     <link rel="dns-prefetch" href="https://f005.backblazeb2.com">
 
+    <!-- Google Analytics -->
+    <GoogleAnalytics />
+
     <script type="application/ld+json" is:inline>
       {JSON.stringify({
         '@context': 'https://schema.org',
@@ -86,10 +94,10 @@ const {
           streetAddress: 'R. Anhanga, 314 - Parque Dom Pedro II',
           addressLocality: 'Campinas',
           addressRegion: 'SP',
-          postalCode: '13036-230',
+          postalCode: '13056-448',
           addressCountry: 'BR'
         },
-        telephone: '+55 19 3305-7146',
+        telephone: ['+55 19 3305-7146', '+55 19 98329-0921'],
         url: url,
         image: 'https://www.familiacatavento.com.br/logo_full.png',
         foundingDate: '1993',
@@ -111,8 +119,8 @@ const {
         openingHours: ['Mo-Fr 07:00-18:00'],
         hasMap: 'https://maps.google.com/?q=R.+Anhanga,+314+-+Parque+Dom+Pedro+II,+Campinas+-+SP',
         sameAs: [
-          'https://www.instagram.com/familiaktavento',
-          'https://api.whatsapp.com/send/?phone=5519933057146'
+          'https://wa.me/5519983290921',
+          'https://www.instagram.com/e.e.i_familiacatavento'
         ]
       })}
     </script>
