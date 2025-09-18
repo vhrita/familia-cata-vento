@@ -53,7 +53,7 @@ src/
 
 ```bash
 # Clone o repositório
-git clone https://github.com/seu-usuario/familia-cata-vento.git
+git clone https://github.com/vhrita/familia-cata-vento.git
 
 # Instale as dependências
 npm install
@@ -74,7 +74,12 @@ cp .env.example .env
 ### Variáveis de Ambiente
 
 ```env
+# Obrigatório
 PUBLIC_GALLERY_JSON_URL=https://exemplo.com/galeria.json
+
+# Opcionais
+PUBLIC_GA_ID=G-XXXXXXXXXX
+PUBLIC_GOOGLE_SITE_VERIFICATION=seu_google_site_verification_code
 ```
 
 ## 🚀 Deploy
@@ -84,12 +89,16 @@ O projeto inclui um **Dockerfile otimizado** que funciona em qualquer ambiente D
 ### CapRover
 1. Configure as **Build Args**:
    - `PUBLIC_GALLERY_JSON_URL`: URL do JSON da galeria
+   - `PUBLIC_GA_ID`: Google Analytics ID (opcional)
 2. O CapRover detecta automaticamente o Dockerfile
 
 ### Docker Manual
 ```bash
 # Build da imagem
-docker build --build-arg PUBLIC_GALLERY_JSON_URL=https://exemplo.com/galeria.json -t familia-catavento .
+docker build \
+  --build-arg PUBLIC_GALLERY_JSON_URL=https://exemplo.com/galeria.json \
+  --build-arg PUBLIC_GA_ID=G-XXXXXXXXXX \
+  -t familia-catavento .
 
 # Executar container
 docker run -p 80:80 familia-catavento
@@ -117,17 +126,29 @@ O site utiliza um sistema de galeria dinâmica que carrega imagens de um JSON ex
 - ✅ **Formulário de Contato** - Integração com Formspree
 - ✅ **WhatsApp Integration** - Contato direto
 - ✅ **Google Maps** - Localização da escola
+- ✅ **Google Analytics** - Tracking opcional
+- ✅ **Search Console** - Verificação automática
 
 ## 📄 Licença e Uso
 
-Este projeto é **open source** para fins educacionais e de referência.
+Este projeto está licenciado sob a **MIT License** com termos adicionais para proteção da marca.
 
-### ⚖️ Termos de Uso:
-- ✅ **Permitido**: Estudar o código, usar como referência, contribuir
-- ✅ **Permitido**: Fork para aprendizado pessoal
-- ❌ **Não permitido**: Uso comercial direto sem autorização
-- ❌ **Não permitido**: Cópia integral para outros projetos comerciais
-- ❌ **Não permitido**: Remoção dos créditos originais
+### ⚖️ Licença MIT:
+- ✅ **Permitido**: Usar, modificar, distribuir o código
+- ✅ **Permitido**: Uso comercial do código base
+- ✅ **Permitido**: Fork para projetos próprios
+
+### 🚫 **Restrições Adicionais:**
+- ❌ **Marca e conteúdo**: Logotipos, imagens e conteúdo específico da escola não podem ser usados comercialmente
+- ❌ **Concorrência direta**: Não usar o design completo para escolas concorrentes sem autorização
+- ✅ **Atribuição obrigatória**: Manter créditos originais
+
+Ver [LICENSE](./LICENSE) para detalhes completos.
+
+### 👥 Créditos
+- **Desenvolvimento**: [Vitor Rita](https://www.vhrita.dev)
+- **Cliente**: E.E.I. Família Cata-vento
+- **Tecnologias**: Astro, React, TypeScript, Tailwind CSS
 
 ## 📞 Contato
 
