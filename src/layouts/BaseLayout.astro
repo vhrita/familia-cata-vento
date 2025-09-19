@@ -15,9 +15,69 @@ const GOOGLE_SITE_VERIFICATION = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION
 const {
   title = 'E.E.I. Família Cata-vento — Campinas',
   description = 'Berçário e Educação Infantil em Campinas. Um espaço acolhedor com proposta pedagógica atual, segurança e afeto.',
-  url = 'https://example.com',
+  url = 'https://www.familiacatavento.com.br/',
   image = '/logo_full.png'
 } = Astro.props as Props;
+
+// Evita problemas com `</script>` e remove valores undefined do JSON-LD
+const safeJsonLd = (obj: unknown) => {
+  const json = JSON.stringify(obj, (_k, v) => (v === undefined ? undefined : v));
+  // Escapa caracteres que podem quebrar o HTML
+  return json.replace(/</g, '\\u003c');
+};
+
+const infos = {
+  '@context': 'https://schema.org',
+  '@type': ['EducationalOrganization', 'School'],
+  name: 'E.E.I. Família Cata-vento',
+  description: 'Escola de Educação Infantil em Campinas com mais de 30 anos de experiência. Berçário e educação infantil baseada no sociointeracionismo.',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'R. Anhanga, 314 - Parque Dom Pedro II',
+    addressLocality: 'Campinas',
+    addressRegion: 'SP',
+    postalCode: '13056-448',
+    addressCountry: 'BR'
+  },
+  telephone: ['+55 19 3305-7146', '+55 19 98329-0921'],
+  url: url,
+  image: 'https://www.familiacatavento.com.br/logo_full.png',
+  foundingDate: '1993',
+  areaServed: {
+    '@type': 'City',
+    name: 'Campinas',
+    containedInPlace: {
+      '@type': 'State',
+      name: 'São Paulo'
+    }
+  },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '5.0',
+    reviewCount: '47'
+  },
+  openingHours: ['Mo-Fr 07:00-18:00'],
+  hasMap: 'https://maps.google.com/?q=R.+Anhanga,+314+-+Parque+Dom+Pedro+II,+Campinas+-+SP',
+  sameAs: [
+    'https://wa.me/5519983290921',
+    'https://www.instagram.com/e.e.i_familiacatavento'
+  ],
+  makesOffer: [
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Berçário' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Educação Infantil' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Maternal' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Jardim I' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Jardim II' } }
+  ]
+};
+
+const siteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'E.E.I. Família Cata-vento',
+  url: url
+};
+
 ---
 <!doctype html>
 <html lang="pt-BR" class="scroll-smooth">
@@ -83,47 +143,8 @@ const {
     <!-- Google Analytics -->
     <GoogleAnalytics />
 
-    <script type="application/ld+json" is:inline>
-      {JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'School',
-        name: 'E.E.I. Família Cata-vento',
-        description: 'Escola de Educação Infantil em Campinas com mais de 30 anos de experiência. Berçário e educação infantil baseada no sociointeracionismo.',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'R. Anhanga, 314 - Parque Dom Pedro II',
-          addressLocality: 'Campinas',
-          addressRegion: 'SP',
-          postalCode: '13056-448',
-          addressCountry: 'BR'
-        },
-        telephone: ['+55 19 3305-7146', '+55 19 98329-0921'],
-        url: url,
-        image: 'https://www.familiacatavento.com.br/logo_full.png',
-        foundingDate: '1993',
-        areaServed: {
-          '@type': 'City',
-          name: 'Campinas',
-          containedInPlace: {
-            '@type': 'State',
-            name: 'São Paulo'
-          }
-        },
-        serviceType: ['Berçário', 'Educação Infantil', 'Maternal', 'Jardim I', 'Jardim II'],
-        priceRange: '$$',
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '5.0',
-          reviewCount: '47'
-        },
-        openingHours: ['Mo-Fr 07:00-18:00'],
-        hasMap: 'https://maps.google.com/?q=R.+Anhanga,+314+-+Parque+Dom+Pedro+II,+Campinas+-+SP',
-        sameAs: [
-          'https://wa.me/5519983290921',
-          'https://www.instagram.com/e.e.i_familiacatavento'
-        ]
-      })}
-    </script>
+    <script type="application/ld+json" set:html={safeJsonLd(infos)} />
+    <script type="application/ld+json" set:html={safeJsonLd(siteLd)} />
 
   </head>
   <body class="min-h-screen bg-surface text-ink antialiased">
