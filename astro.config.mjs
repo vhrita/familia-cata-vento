@@ -9,7 +9,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://familiacatavento.com.br',
+  site: 'https://www.familiacatavento.com.br',
   output: 'static',
   integrations: [react(), sitemap()],
   vite: {
