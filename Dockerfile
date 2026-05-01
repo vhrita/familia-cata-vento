@@ -1,7 +1,6 @@
-# Build stage
-FROM node:20-alpine AS build
+# Stage 1: Build
+FROM node:22-alpine AS build
 
-# Build arguments for environment variables
 ARG PUBLIC_GALLERY_JSON_URL
 ENV PUBLIC_GALLERY_JSON_URL=$PUBLIC_GALLERY_JSON_URL
 
@@ -10,22 +9,17 @@ ENV PUBLIC_GA_ID=$PUBLIC_GA_ID
 
 WORKDIR /app
 
-# Copy package files and install dependencies
-COPY package*.json ./
+COPY package.json package-lock.json* ./
 RUN npm ci
 
-# Copy source code and build
 COPY . .
 RUN npm run build
 
-# Production stage
-FROM socialengine/nginx-spa:latest
+FROM nginx:alpine AS runtime
 
-# Copy built application from build stage
-COPY --from=build /app/dist /app
+COPY nginx.conf /etc/nginx/nginx.conf
+COPY --from=build /app/dist /usr/share/nginx/html
 
-# Set proper permissions
-RUN chmod -R 755 /app
-
-# Expose port 80
 EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
