@@ -1,4 +1,4 @@
-const GALLERY_JSON_URL = import.meta.env.PUBLIC_GALLERY_JSON_URL;
+const GALLERY_JSON_URL = import.meta.env.PUBLIC_GALLERY_JSON_URL || '/api/gallery.json';
 
 export interface GalleryImage {
   fileName: string;
